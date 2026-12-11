@@ -1,1 +1,36 @@
+# Segredos e Credenciais (NUNCA versionar)
+.streamlit/secrets.toml
+*.json
+.env
+.env.*
 
+# Ambientes Virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebooks (caso use para testes exploratórios)
+.ipynb_checkpoints/
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs e arquivos temporários
+*.log
+*.tmp
