@@ -1,117 +1,103 @@
-# 📊 [Nome do Projeto]
+# 💰 Controle Financeiro — Liga de Data Science
 
-![UNICAMP](https://img.shields.io/badge/Institui%C3%A7%C3%A3o-UNICAMP-red)
-![LigaDS](https://img.shields.io/badge/Liga-LigaDS-blue)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/Status-MVP%20Funcional-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
+![Liga DS](https://img.shields.io/badge/Liga%20de%20Data%20Science-FCA%20%2F%20UNICAMP-red)
 
-> **Resumo Executivo:** Escreva aqui em 2 ou 3 linhas qual problema de negócio ou pesquisa este projeto resolve, qual base de dados foi utilizada e qual o principal entregável (ex: modelo preditivo, dashboard interativo, análise de segmentação).
+## 📋 Resumo Executivo
 
-🔗 **[Acesse o Dashboard Interativo (Live Demo)](#)** *(adicione o link do Streamlit Cloud quando publicar)*
-
----
-
-## 📌 Contexto e Objetivos
-
-Explique brevemente o cenário do problema e liste os objetivos principais do projeto:
-
-- **Objetivo 1:** Realizar a limpeza, tratamento e análise exploratória dos dados (EDA).
-- **Objetivo 2:** Identificar padrões e gerar insights acionáveis sobre [tema].
-- **Objetivo 3:** Construir e validar um modelo de Machine Learning / aplicação interativa.
+Este projeto consiste em uma aplicação web interativa desenvolvida em **Python** e **Streamlit** para automatizar o controle financeiro, a prestação de contas e o acompanhamento de metas da **Liga de Data Science (FCA / UNICAMP)**. Conectado diretamente a uma base privada no **Google Sheets** via conta de serviço (`gspread`), o sistema processa receitas, despesas, saldo acumulado e taxa de inadimplência de mensalidades, exibindo indicadores executivos em um painel protegido por senha para uso exclusivo da Diretoria.
 
 ---
 
-## 🗂️ Estrutura do Repositório
+## 🎯 Contexto e Objetivos
+
+A gestão financeira de organizações estudantis frequentemente depende de planilhas manuais descentralizadas, o que dificulta a visualização rápida do fluxo de caixa, o controle de pagamentos recorrentes dos membros e a transparência na passagem de gestão.
+
+**Perguntas norteadoras:**
+- Qual é o saldo líquido atual em caixa e como o fluxo financeiro evoluiu ao longo dos meses da gestão?
+- Qual o percentual de adimplência e inadimplência das mensalidades dos membros ativos?
+- Quais categorias de receitas e despesas concentram a maior movimentação financeira da Liga?
+- O planejamento orçamentário está dentro das metas definidas pela Diretoria?
+
+**Objetivos do projeto:**
+1. Integrar uma planilha privada do Google Sheets como banco de dados centralizado e seguro via autenticação Google Cloud (`Service Account`).
+2. Automatizar o tratamento, limpeza e agregação de lançamentos financeiros e registros de mensalidades.
+3. Disponibilizar KPIs de caixa (receitas, despesas, saldo e inadimplência) e gráficos interativos em um dashboard Streamlit.
+4. Garantir controle de acesso restrito à Diretoria por meio de autenticação via variáveis de ambiente / segredos (`st.secrets`).
+
+---
+
+## 📁 Estrutura do Repositório
 
 ```text
-├── data/               # Bases de dados brutas e tratadas (.csv, .parquet)
-├── images/             # Gráficos e capturas de tela utilizados na documentação
-├── notebook/           # Jupyter Notebooks com a exploração e modelagem
-├── src/                # Scripts Python da aplicação (ex: app.py em Streamlit)
-├── .gitignore          # Arquivos ignorados pelo controle de versão
-├── requirements.txt    # Dependências e bibliotecas do projeto
-└── README.md           # Documentação principal do projeto
+├── .streamlit/
+│   └── secrets.toml                  # Credenciais privadas (Google Service Account e senha de acesso) [ignorado no Git]
+├── app.py                            # Aplicação principal em Streamlit (interface, autenticação e visualizações)
+├── src/                              # Módulos de conexão com Google Sheets e tratamento de dados
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
+*(Nota: ajuste os nomes dos arquivos/pastas acima caso seu repositório utilize uma organização específica, como `main.py` ou `utils.py`.)*
 
 ---
 
-## 🚀 Cronograma de Desenvolvimento (Sprints)
+## 🏃 Sprints
 
-### 🔹 Sprint 1 — Entendimento do Problema e Análise Exploratória (EDA)
-- **Fonte dos Dados:** [Nome do Dataset e link]
-- **Principais etapas:** Tratamento de valores ausentes, análise de distribuições, correlações e levantamento de hipóteses.
-- **Notebook:** `notebook/01_exploracao_dados.ipynb`
-
-### 🔹 Sprint 2 — Modelagem e Avaliação
-- **Abordagem:** [Regressão / Classificação / Clusterização]
-- **Métricas avaliadas:** [Ex: RMSE, R², F1-Score, ROC-AUC]
-- **Resultado:** O modelo [Nome do Modelo] atingiu [valor da métrica], superando o baseline em [X%].
-
-### 🔹 Sprint 3 — Deploy e Visualização Interativa
-- **Ferramenta:** Streamlit (`src/app.py`)
-- **Funcionalidades:** Filtros dinâmicos, visualização de KPIs e simulação de previsões em tempo real.
+- [x] **Sprint 1 — Levantamento de Requisitos e Estruturação da Base:** Definição das regras de negócio da Diretoria Financeira, padronização das abas de lançamentos e mensalidades no Google Sheets e configuração da conta de serviço no Google Cloud.
+- [x] **Sprint 2 — Conexão, Tratamento de Dados e Regras de Negócio:** Implementação da leitura segura via `gspread` / `google-auth`, limpeza de tipos monetários e datas, e cálculo automático de saldo, receitas, despesas e status de mensalidades.
+- [x] **Sprint 3 — Desenvolvimento do Dashboard em Streamlit:** Criação da tela de login protegida por senha, cartões de KPIs financeiros, filtros temporais e gráficos interativos de fluxo de caixa e categorias.
+- [ ] **Sprint 4 — Testes com a Diretoria e Deploy:** Validação dos números com o histórico da gestão, ajustes de usabilidade e publicação na Streamlit Community Cloud.
+- [ ] **Sprint 5 — Documentação Final e Passagem de Gestão:** Finalização do manual de uso, atualização de credenciais e apresentação oficial para a Liga.
 
 ---
 
-## 💡 Principais Insights e Resultados
+## 💡 Funcionalidades e Destaques Técnicos
 
-*(Substitua pelos gráficos salvos na pasta `images/` e destaque as descobertas mais relevantes)*
+1. **Integração Direta sem Banco Pago:** Utiliza o próprio Google Sheets como camada de persistência para que membros da Diretoria possam lançar movimentações de forma familiar, enquanto o Python realiza toda a camada analítica em tempo real.
+2. **Segurança e Privacidade de Dados:** A planilha permanece privada; o acesso ocorre exclusivamente via credenciais JSON armazenadas em `st.secrets` (nunca versionadas no GitHub), somado a uma camada de autenticação por senha na interface.
+3. **Monitoramento de Mensalidades:** Cruzamento automático entre membros ativos e pagamentos confirmados, destacando pendências e facilitando a cobrança recorrente.
+4. **Visualização Executiva:** Consolidação de entradas vs. saídas por período e categoria, substituindo conferências manuais demoradas durante reuniões de diretoria.
 
-![Exemplo de Gráfico](images/seu_grafico_aqui.png)
-
-- **Insight 1:** [Descreva uma descoberta clara apoiada pelos números].
-- **Insight 2:** [Descreva outra descoberta relevante].
+> **Nota de segurança:** Nunca suba o arquivo `.streamlit/secrets.toml` ou chaves `.json` da conta de serviço para o repositório público. Utilize o gerenciador de *Secrets* da plataforma de hospedagem ao realizar o deploy.
 
 ---
 
-## ▶️ Como Executar Localmente (Passo a Passo)
+## 🚀 Como Executar
 
-> **Pré-requisitos:** Ter o [Python](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"* na instalação) e o [Git](https://git-scm.com/downloads) instalados no computador.
-
-1. **Abra o terminal na pasta desejada:**
-   * No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: `Documentos`), clique na barra de endereço lá em cima, digite `cmd` e pressione **Enter**.
-
-2. **Baixe o projeto (clone) e entre na pasta dele:**
-   *(Execute um comando por vez, apertando **Enter** após cada linha)*
+1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/LigaDS-UNICAMP/[nome-do-repositorio].git
-   ```
-   ```bash
-   cd [nome-do-repositorio]
+   git clone [https://github.com/LigaDS-UNICAMP/](https://github.com/LigaDS-UNICAMP/)<Nome-Do-Repositorio>.git
+   cd <Nome-Do-Repositorio>
    ```
 
-3. **Crie um ambiente virtual isolado (`venv`):**
+2. **Crie e ative um ambiente virtual:**
    ```bash
    python -m venv venv
+   # Linux/macOS:
+   source venv/bin/activate
+   # Windows:
+   venv\Scripts\activate
    ```
 
-4. **Ative o ambiente virtual:**
-   * **No Windows (Prompt de Comando / CMD):**
-```bash
-venv\Scripts\activate
-```
-   * **No Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-   *(Você saberá que funcionou quando aparecer `(venv)` no início da linha do terminal.)*
-
-5. **Instale as bibliotecas necessárias:**
+3. **Instale as dependências:**
    ```bash
    pip install -r requirements.txt
    ```
 
-6. **Execute a aplicação interativa:**
+4. **Configure as credenciais locais:**
+   Crie o arquivo `.streamlit/secrets.toml` contendo a senha do painel e as chaves da conta de serviço do Google Cloud com permissão de leitura na planilha.
+
+5. **Execute a aplicação Streamlit:**
    ```bash
-   streamlit run src/app.py
+   streamlit run app.py
    ```
-   * Se o terminal pedir seu e-mail na primeira vez, basta apertar **Enter** em branco. O dashboard abrirá automaticamente no navegador (`http://localhost:8501`).
 
 ---
 
-## 👥 Equipe Responsável
+## 👥 Equipe
 
-- **[Nome do Membro 1]** — *Project Owner / Modelagem* · [GitHub](https://github.com/)
-- **[Nome do Membro 2]** — *Análise Exploratória / Visualização* · [GitHub](https://github.com/)
-- **Liga de Ciência de Dados (UNICAMP)** — *Gestão & Revisão Técnica*
+- **<!-- TODO: Nome Completo -->** — Desenvolvimento / Diretoria Financeira <!-- TODO: adicionar link do GitHub e LinkedIn -->
+- **<!-- TODO: Nome Completo -->** — Desenvolvimento / Análise de Dados <!-- TODO: adicionar link do GitHub e LinkedIn -->
